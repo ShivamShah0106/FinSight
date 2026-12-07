@@ -15,6 +15,7 @@ The long-term goal is to integrate backend development with machine learning to 
 - Java Collections Framework
 - BigDecimal for monetary calculations
 - LocalDate for transaction dates
+- Git and GitHub
 
 ## Implemented Features
 
@@ -25,6 +26,9 @@ The long-term goal is to integrate backend development with machine learning to 
 - Multiple transaction storage using ArrayList
 - Separate income and expense calculations
 - Total transaction count
+- Category-wise expense analysis using HashMap
+- Automatic aggregation of expenses belonging to the same category
+- Category-wise expense summary
 
 ## Example Financial Summary
 
@@ -32,19 +36,22 @@ The long-term goal is to integrate backend development with machine learning to 
 |---|---:|
 | Total Income | ₹40,000 |
 | Total Expenses | ₹1,400 |
+| Food Expenses | ₹1,200 |
+| Travel Expenses | ₹200 |
 | Net Cash Flow | ₹38,600 |
 | Transactions | 4 |
 
 ## Planned Features
 
-- Category-wise expense analysis
-- Transaction management (add, view, update, delete)
+- Interactive transaction management
 - Individual and business account support
 - Custom transaction categories
+- Monthly financial analysis
 - Database integration using PostgreSQL
 - Spring Boot REST APIs
 - Budget recommendations
 - Unusual transaction detection
+- Recurring transaction management
 - Expense forecasting using Machine Learning
 
 ## Project Structure
@@ -62,6 +69,6 @@ FinSight/
 
 ## Development Approach
 
-FinSight is being developed incrementally as a learning and portfolio project. Each feature is implemented and tested while building a strong foundation in Java backend development.
+FinSight is being developed incrementally as a learning and portfolio project. Each feature is implemented, reviewed, and tested while building a strong foundation in Java backend development.
 
-**Status:** Initial Java implementation in progress.
+**Status:** Initial Java implementation with transaction management and category-wise expense analysis.
