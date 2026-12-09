@@ -1,4 +1,5 @@
 package com.finsight;
+import java.util.Scanner;
 import com.finsight.model.Transaction;
 import com.finsight.model.TransactionType;
 import com.finsight.service.FinancialAnalyzer;
@@ -9,33 +10,104 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
         System.out.println("Welcome to FinSight");
         System.out.println("Your financial intelligence journey starts here");
-        Transaction tr=new Transaction(1,TransactionType.EXPENSE,"Food",new BigDecimal("500"),"Lunch",LocalDate.now(),"Ahmedabad");
-        Transaction tr1=new Transaction(2,TransactionType.EXPENSE,"Travel",new BigDecimal("200"),"For Wedding",LocalDate.now(),"Ahmedabad to Surat");
-        Transaction tr2=new Transaction(3,TransactionType.EXPENSE,"Food",new BigDecimal("700"),"Dinner",LocalDate.now(),"Surat");
-        Transaction tr3=new Transaction(4,TransactionType.INCOME,"Salary",new BigDecimal("40000"),"Monthly Salary",LocalDate.now(),"Ahmedabad");
+        int choice=0;
+        ArrayList<Transaction> trans=new ArrayList<>();
+        while(choice!=6){
+            System.out.println("========================");
+            System.out.println("        FINSIGHT        ");
+            System.out.println("========================");
+            System.out.println("1. Add Transactions");
+            System.out.println("2. View All Transactions");
+            System.out.println("3. View Total Income");
+            System.out.println("4. View Total Expenses");
+            System.out.println("5. View Monthly Report");
+            System.out.println("6. Exit");
+            System.out.println("\n");
+            System.out.print("Enter your choice: ");
+            choice=sc.nextInt();
+            switch (choice) {
+                case 1:
+                    int typeChoice;
+                    TransactionType type;
+                    System.out.println("You selected: Add Transaction");
+                    System.out.println("----Add Transaction----");
+                    System.out.println("Select Transaction Type:");
+                    System.out.println("1. Income");
+                    System.out.println("2. Expense");
+                    System.out.println("\n");
 
-        ArrayList<Transaction>transactions=new ArrayList<>();
+                    System.out.print("Enter choice: ");
+                    typeChoice=sc.nextInt();
+                    sc.nextLine();
+                    if(typeChoice==1){
+                        type=TransactionType.INCOME;
+                    }
+                    else if(typeChoice==2){
+                        type=TransactionType.EXPENSE;
+                    }
+                    else{
+                        System.out.println("Invalid Choice!!");
+                        continue;
+                    }
+                    String category,description,location;
+                    BigDecimal amount;
+                    do {
+                        System.out.print("Enter Category: ");
+                        category = sc.nextLine().trim();
+                        if (category.isEmpty()){
+                            System.out.println("Category cannot be empty. Try again!");
+                        }
+                    }while(category.isEmpty()) ;
+                    do {
+                        System.out.print("Enter Amount: ");
+                        amount = sc.nextBigDecimal();
 
-        transactions.add(tr);
-        transactions.add(tr1);
-        transactions.add(tr2);
-        transactions.add(tr3);
+                        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+                            System.out.println("Amount must be greater than zero. Try again!");
+                        }
 
-        FinancialAnalyzer analyzer=new FinancialAnalyzer();
-        BigDecimal totalIncome=analyzer.calculateTotalIncome(transactions);
-        BigDecimal totalExpenses=analyzer.calculateTotalExpenses(transactions);
-        Map<String,BigDecimal> categoryExpenses=analyzer.calculateCategoryExpenses(transactions);
-        System.out.println("\nCategory-wise Expense:");
-        for(String category:categoryExpenses.keySet()){
-            System.out.println(category + ": Rs. " + categoryExpenses.get(category));
+                    } while (amount.compareTo(BigDecimal.ZERO) <= 0);
+                    sc.nextLine();
+                    System.out.print("Enter Description: ");
+                    description=sc.nextLine();
+                    System.out.print("Enter transaction date (YYYY-MM-DD): ");
+                    LocalDate date=LocalDate.parse(sc.nextLine());
+                    System.out.print("Enter Location: ");
+                    location=sc.nextLine();
+
+                    Transaction transaction=new Transaction(type,category,amount,description,date,location);
+                    trans.add(transaction);
+                    System.out.println("Transaction Added Successfully!");
+                    System.out.println("Transaction ID: " + transaction.getId());
+                    break;
+
+                case 2:
+                    System.out.println("You selected: View All Transactions");
+                    break;
+
+                case 3:
+                    System.out.println("You selected: View Total Income");
+                    break;
+
+                case 4:
+                    System.out.println("You selected: View Total Expenses");
+                    break;
+
+                case 5:
+                    System.out.println("You selected: View Monthly Report");
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice");
+            }
         }
-        System.out.println("-----------------------------------------------");
-        System.out.println("Total Income:Rs. " + totalIncome);
-        System.out.println("Total Expenses:Rs. " + totalExpenses);
-        System.out.println("Total Transactions: " + transactions.size());
-
-
+        sc.close();
     }
 }
