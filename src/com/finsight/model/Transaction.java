@@ -10,9 +10,10 @@ public class Transaction {
     private String description;
     private LocalDate transactionDate;
     private String location;
+    private static long nextId=1;
 
-    public Transaction(long id,TransactionType type,String category,BigDecimal amount,String description,LocalDate transactionDate,String location){
-        this.id=id;
+    public Transaction(TransactionType type,String category,BigDecimal amount,String description,LocalDate transactionDate,String location){
+        this.id=nextId++;
         this.type=type;
         this.category=category;
         this.description=description;
