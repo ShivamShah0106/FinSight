@@ -1,39 +1,62 @@
-# FinSight — Financial Intelligence System
+# FinSight — Personal & Business Financial Intelligence
 
-FinSight is a Java-based financial management project designed to help individuals and small businesses manage transactions, understand their financial activities, and eventually gain intelligent insights through data analysis and machine learning.
+FinSight is a Java-based financial management application designed to help individuals and small businesses manage transactions, understand their financial activity, and gain useful insights into their income and expenses.
 
-The project is being developed incrementally, focusing on clean code, backend engineering principles, and practical implementation.
+The project is being developed incrementally, with a focus on clean backend architecture, accurate financial calculations, and practical software engineering principles.
 
 ## Current Features
 
-- Transaction management using Java objects.
-- Support for income and expense transactions.
-- Transaction categorization.
-- Financial calculations using `BigDecimal`.
-- Total income calculation.
-- Total expense calculation.
-- Category-wise expense analysis using `HashMap`.
-- Transaction storage using `ArrayList`.
-- Separate financial analysis service using `FinancialAnalyzer`.
-- Optional transaction location information.
+### 1. Transaction Management
+- Create income and expense transactions.
+- Store transaction details:
+    - Automatically generated transaction ID
+    - Transaction type
+    - Category
+    - Amount
+    - Description
+    - Transaction date
+    - Location
+- Store transactions using Java `ArrayList`.
+- Validate that transaction categories are not empty.
+- Validate that transaction amounts are greater than zero.
+
+### 2. Financial Analysis
+- Calculate total income.
+- Calculate total expenses.
+- Calculate category-wise expenses.
+- Calculate monthly income and expenses.
+- Calculate monthly category-wise income and expenses.
+- Use `BigDecimal` for accurate monetary calculations.
+
+### 3. Interactive Console Application
+- Interactive menu using `Scanner`.
+- Menu navigation using `while` and `switch`.
+- Select income or expense using the `TransactionType` enum.
+- Enter transaction details through user input.
+- Automatically generate transaction IDs.
+
+**Note:** The interactive Add Transaction workflow is implemented. Other menu options are planned but are not yet implemented.
 
 ## Technology Stack
 
-**Currently implemented:**
+### Currently Used
 - Java
 - Object-Oriented Programming
-- Java Collections Framework
-- `BigDecimal`
-- `LocalDate`
+- Java Collections Framework (`ArrayList`, `HashMap`)
+- `BigDecimal` for financial calculations
+- `LocalDate` for transaction dates
 - Java Enums
+- IntelliJ IDEA
 
-**Planned technologies:**
+### Planned
 - Maven
-- Spring Boot
 - PostgreSQL
-- Spring Data JPA
-- Python and Machine Learning
+- JDBC
+- Spring Framework
+- Spring Boot
 - REST APIs
+- Spring Data JPA
+- Python-based Machine Learning integration
 
 ## Project Structure
 
@@ -50,64 +73,50 @@ FinSight/
                 └── FinancialAnalyzer.java
 ```
 
+The exact folder layout may evolve as the project moves toward Maven and Spring Boot.
+
 ## Current Architecture
 
-### Model Layer
-- `Transaction.java`: Represents a financial transaction.
-- `TransactionType.java`: Defines the transaction types `INCOME` and `EXPENSE`.
+FinSight follows a basic separation of responsibilities:
 
-### Service Layer
-- `FinancialAnalyzer.java`: Handles financial calculations independently of application display logic.
+- **Model layer:** Represents financial transactions and their properties.
+- **Service layer:** Contains financial calculation and analysis logic.
+- **Application layer:** Handles user interaction and coordinates application operations.
 
-Current service methods:
-- `calculateTotalIncome()`
-- `calculateTotalExpenses()`
-- `calculateCategoryExpenses()`
+The `FinancialAnalyzer` returns calculated results rather than printing them directly, keeping business logic separate from presentation.
 
-### Main Application
-- `Main.java`: Creates sample transactions, coordinates the analyzer, and displays the results.
+## Engineering Principles
 
-## Sample Financial Summary
+The project emphasizes:
 
-Using the current sample transactions:
-
-| Metric | Result |
-|---|---:|
-| Total Income | ₹40,000 |
-| Total Expenses | ₹1,400 |
-| Food Expenses | ₹1,200 |
-| Travel Expenses | ₹200 |
-| Total Transactions | 4 |
-
-## Engineering Principles Practiced
-
-- Encapsulation
-- Separation of Concerns
-- Single Responsibility Principle
-- Programming to Interfaces
-- Type Safety with Enums
-- Appropriate use of Java Collections
-- Financial precision with `BigDecimal`
+- Encapsulation and object-oriented design.
+- Separation of concerns.
+- Appropriate use of Java collections.
+- Accurate monetary calculations.
+- Input validation.
+- Reusable service methods.
+- Incremental implementation and testing.
 
 ## Future Development
 
-Planned features include:
+Planned core improvements include:
 
-- Interactive transaction entry.
-- Persistent transaction storage using PostgreSQL.
-- Individual and business account support.
-- Custom transaction categories.
-- Monthly financial reports.
-- Budget management and spending limits.
-- Unusual transaction detection.
-- Expense forecasting using Machine Learning.
-- Recurring transaction support.
-- REST API development using Spring Boot.
+- View all transactions.
+- Display total income and expenses through the interactive menu.
+- Generate monthly financial reports.
+- Improve input and exception handling.
+- Add persistent storage using PostgreSQL.
+- Build REST APIs using Spring Boot.
+- Add authentication and individual/business account support.
+- Introduce budgeting, spending insights, unusual transaction detection, and expense forecasting.
+- Integrate machine learning for predictive financial analysis.
 
-## Development Approach
+Additional ideas, such as recurring transactions and travel expense management, are deferred until the core financial management objectives are completed.
 
-FinSight is being built step by step alongside Java backend learning. Each milestone focuses on understanding concepts, implementing features, testing functionality, and making deliberate engineering decisions.
+## Project Status
 
-**Project Status:** Early Development — Core Java Foundation
+**Current milestone: Day 7 — Interactive Add Transaction workflow**
 
-More features and documentation will be added as development progresses.
+The transaction model, financial analysis service, monthly calculations, and interactive transaction-entry workflow have been implemented progressively.
+
+This project is actively under development. Features listed under Future Development are not yet implemented.
