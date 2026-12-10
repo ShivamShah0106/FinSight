@@ -16,6 +16,7 @@ public class Main {
         int choice=0;
         ArrayList<Transaction> trans=new ArrayList<>();
         while(choice!=6){
+            System.out.println("\n");
             System.out.println("========================");
             System.out.println("        FINSIGHT        ");
             System.out.println("========================");
@@ -85,7 +86,25 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("You selected: View All Transactions");
+                    System.out.println("\nYou selected: View All Transactions");
+                    if(trans.isEmpty()){
+                        System.out.println("No Transactions Yet!!");
+                        System.out.println("You haven't added any transactions.");
+                        System.out.println("Start by adding your first transaction to see your financial activity here.");
+                    }
+                    else{
+                        System.out.println("\n========== ALL TRANSACTIONS ==========");
+                        for(Transaction t:trans){
+                            System.out.println("\n------------------------------------------");
+                            System.out.println("Transaction ID: " + t.getId());
+                            System.out.println("Transaction Type: " +t.getType());
+                            System.out.println("Transaction Category: " + t.getCategory());
+                            System.out.println("Transactions Amount: ₹" + t.getAmount());
+                            System.out.println("Description: " + t.getDescription());
+                            System.out.println("Transaction Date: " + t.getTransactionDate());
+                            System.out.println("Location: " + t.getLocation());
+                        }
+                    }
                     break;
 
                 case 3:
