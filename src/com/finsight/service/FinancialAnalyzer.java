@@ -41,4 +41,52 @@ public class FinancialAnalyzer {
         }
         return categoryExpense;
     }
+
+    public BigDecimal calculateMonthlyExpenses(List<Transaction>transactions,int month,int year){
+        BigDecimal total=BigDecimal.ZERO;
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.EXPENSE && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
+                total=total.add(t.getAmount());
+            }
+        }
+        return total;
+    }
+
+    public Map<String,BigDecimal> calculateMonthlyCategoryExpenses(List<Transaction>transactions,int month,int year){
+        HashMap<String,BigDecimal> categoryExpense=new HashMap<>();
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.EXPENSE && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
+                BigDecimal current=categoryExpense.getOrDefault(
+                        t.getCategory(),BigDecimal.ZERO
+                );
+                BigDecimal updated=current.add(t.getAmount());
+                categoryExpense.put(t.getCategory(),updated);
+            }
+        }
+        return categoryExpense;
+    }
+
+    public BigDecimal calculateMonthlyIncome(List<Transaction>transactions,int month,int year){
+        BigDecimal total=BigDecimal.ZERO;
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.INCOME && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
+                total=total.add(t.getAmount());
+            }
+        }
+        return total;
+    }
+
+    public Map<String,BigDecimal> calculateMonthlyCategoryIncome(List<Transaction>transactions,int month,int year){
+        HashMap<String,BigDecimal> categoryIncome=new HashMap<>();
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.INCOME && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
+                BigDecimal current=categoryIncome.getOrDefault(
+                        t.getCategory(),BigDecimal.ZERO
+                );
+                BigDecimal updated=current.add(t.getAmount());
+                categoryIncome.put(t.getCategory(),updated);
+            }
+        }
+        return categoryIncome;
+    }
 }
