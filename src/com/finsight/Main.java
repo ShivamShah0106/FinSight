@@ -15,6 +15,7 @@ public class Main {
         System.out.println("Your financial intelligence journey starts here");
         int choice=0;
         ArrayList<Transaction> trans=new ArrayList<>();
+        FinancialAnalyzer analyzer=new FinancialAnalyzer();
         while(choice!=6){
             System.out.println("\n");
             System.out.println("========================");
@@ -28,19 +29,28 @@ public class Main {
             System.out.println("6. Exit");
             System.out.println("\n");
             System.out.print("Enter your choice: ");
+            while (!sc.hasNextInt()) {
+                System.out.println("Invalid input! Please enter a number between 1 and 6.");
+                sc.nextLine();
+                System.out.print("Enter choice: ");
+            }
             choice=sc.nextInt();
             switch (choice) {
                 case 1:
                     int typeChoice;
                     TransactionType type;
                     System.out.println("You selected: Add Transaction");
-                    System.out.println("----Add Transaction----");
+                    System.out.println("\n----Add Transaction----");
                     System.out.println("Select Transaction Type:");
                     System.out.println("1. Income");
                     System.out.println("2. Expense");
                     System.out.println("\n");
-
                     System.out.print("Enter choice: ");
+                    while (!sc.hasNextInt()) {
+                        System.out.println("Invalid input! Please enter 1 or 2.");
+                        sc.nextLine();
+                        System.out.print("Enter choice: ");
+                    }
                     typeChoice=sc.nextInt();
                     sc.nextLine();
                     if(typeChoice==1){
@@ -64,6 +74,13 @@ public class Main {
                     }while(category.isEmpty()) ;
                     do {
                         System.out.print("Enter Amount: ");
+
+                        while (!sc.hasNextBigDecimal()) {
+                            System.out.println("Invalid input! Please enter a valid amount.");
+                            sc.nextLine();
+                            System.out.print("Enter Amount: ");
+                        }
+
                         amount = sc.nextBigDecimal();
 
                         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
@@ -99,7 +116,7 @@ public class Main {
                             System.out.println("Transaction ID: " + t.getId());
                             System.out.println("Transaction Type: " +t.getType());
                             System.out.println("Transaction Category: " + t.getCategory());
-                            System.out.println("Transactions Amount: ₹" + t.getAmount());
+                            System.out.println("Transaction Amount: ₹" + t.getAmount());
                             System.out.println("Description: " + t.getDescription());
                             System.out.println("Transaction Date: " + t.getTransactionDate());
                             System.out.println("Location: " + t.getLocation());
@@ -108,7 +125,10 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.println("You selected: View Total Income");
+                    System.out.println("\nYou selected: View Total Income");
+                    System.out.println("\n========== INCOME SUMMARY ==========");
+                    System.out.println("Total Income : ₹" + analyzer.calculateTotalIncome(trans));
+                    System.out.println("=====================================");
                     break;
 
                 case 4:
