@@ -6,6 +6,8 @@ import com.finsight.service.FinancialAnalyzer;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.time.Year;
+import java.time.LocalDate;
 import java.util.Map;
 
 public class Main {
@@ -139,7 +141,86 @@ public class Main {
                     break;
 
                 case 5:
+                    int year,month;
+                    int currentYear=Year.now().getValue();
+                    int currentMonth=LocalDate.now().getMonthValue();
                     System.out.println("You selected: View Monthly Report");
+                    System.out.println("\n========== MONTHLY REPORT ==========");
+                    do{
+                        System.out.println("Enter Year: ");
+                        while(!sc.hasNextInt()){
+                            System.out.println("Invalid year! Select correct year.");
+                            sc.nextLine();
+                            System.out.println("Enter Year: ");
+                        }
+                        year=sc.nextInt();
+                        if(year<1||year>currentYear){
+                            System.out.println("Invalid year! Monthly reports are only available up to the current year.");
+                        }
+                    }while(year<1||year>currentYear);
+                    do{
+                        System.out.print("Enter Month (1-12): ");
+                        while(!sc.hasNextInt()){
+                            System.out.println("Invalid input! Enter a number.");
+                            sc.nextLine();
+                            System.out.print("Enter Month (1-12): ");
+                        }
+                        month=sc.nextInt();
+                        if(month<1||month>12){
+                            System.out.println("Invalid month! Select between 1 and 12.");
+                        }
+                        if (year == currentYear && month > currentMonth) {
+                            System.out.println("Future month selected! Please select the current month or a past month.");
+                        }
+                    }while(month<1||month>12||(year == currentYear && month > currentMonth));
+                    BigDecimal totalMonthlyIncome=analyzer.calculateMonthlyIncome(trans,month,year);
+                    BigDecimal totalMonthlyExpenses=analyzer.calculateMonthlyExpenses(trans,month,year);
+                    BigDecimal netCashFlow=totalMonthlyIncome.subtract(totalMonthlyExpenses);
+                    Map<String,BigDecimal>monthlyCategoryIncome=analyzer.calculateMonthlyCategoryIncome(trans,month,year);
+                    Map<String,BigDecimal>monthlyCategoryExpenses=analyzer.calculateMonthlyCategoryExpenses(trans,month,year);
+
+                    System.out.println("\n========================================");
+                    System.out.println("          FINSIGHT MONTHLY REPORT");
+                    System.out.println("========================================");
+
+                    System.out.println("Report Period : " + month + "/" + year);
+
+                    System.out.println("\n----------- FINANCIAL SUMMARY -----------");
+                    System.out.println("Total Income    : ₹" + totalMonthlyIncome);
+                    System.out.println("Total Expenses  : ₹" + totalMonthlyExpenses);
+                    System.out.println("----------------------------------------");
+
+                    if (netCashFlow.compareTo(BigDecimal.ZERO) > 0) {
+                        System.out.println("Net Cash Flow   : +₹" + netCashFlow);
+                        System.out.println("Status          : Positive Cash Flow");
+                    } else if (netCashFlow.compareTo(BigDecimal.ZERO) < 0) {
+                        System.out.println("Net Cash Flow   : -₹" + netCashFlow.abs());
+                        System.out.println("Status          : Negative Cash Flow");
+                    } else {
+                        System.out.println("Net Cash Flow   : ₹0");
+                        System.out.println("Status          : Balanced Cash Flow");
+                    }
+
+                    System.out.println("\n----------- INCOME BREAKDOWN ------------");
+
+                    if (monthlyCategoryIncome.isEmpty()) {
+                        System.out.println("No income recorded for this month.");
+                    } else {
+                        for (Map.Entry<String, BigDecimal> entry : monthlyCategoryIncome.entrySet()) {
+                            System.out.println(entry.getKey() + " : ₹" + entry.getValue());
+                        }
+                    }
+
+                    System.out.println("\n---------- EXPENSE BREAKDOWN ------------");
+
+                    if (monthlyCategoryExpenses.isEmpty()) {
+                        System.out.println("No expenses recorded for this month.");
+                    } else {
+                        for (Map.Entry<String, BigDecimal> entry : monthlyCategoryExpenses.entrySet()) {
+                            System.out.println(entry.getKey() + " : ₹" + entry.getValue());
+                        }
+                    }
+                    System.out.println("========================================");
                     break;
 
                 case 6:
