@@ -89,4 +89,68 @@ public class FinancialAnalyzer {
         }
         return categoryIncome;
     }
+
+    //Business Logic  / totalExpense is same as normal one
+
+    public BigDecimal calculateTotalRevenue(List<Transaction>transactions){
+        BigDecimal totalRevenue=BigDecimal.ZERO;
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.REVENUE){
+                totalRevenue=totalRevenue.add(t.getAmount());
+            }
+        }
+        return totalRevenue;
+    }
+
+    public BigDecimal calculateNetProfit(List<Transaction>transactions){
+        BigDecimal totalRevenue=calculateTotalRevenue(transactions);
+        BigDecimal totalExpenses=calculateTotalExpenses(transactions);
+
+        return totalRevenue.subtract(totalExpenses);
+    }
+
+    public Map<String,BigDecimal> calculateCategoryRevenue(List<Transaction>transactions){
+        HashMap<String,BigDecimal> categoryRevenue=new HashMap<>();
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.REVENUE){
+                BigDecimal current=categoryRevenue.getOrDefault(
+                        t.getCategory(),BigDecimal.ZERO
+                );
+                BigDecimal updated=current.add(t.getAmount());
+                categoryRevenue.put(t.getCategory(),updated);
+            }
+        }
+        return categoryRevenue;
+    }
+
+    public BigDecimal calculateMonthlyRevenue(List<Transaction>transactions,int month,int year){
+        BigDecimal totalRevenue=BigDecimal.ZERO;
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.REVENUE && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
+                totalRevenue=totalRevenue.add(t.getAmount());
+            }
+        }
+        return totalRevenue;
+    }
+
+    public Map<String,BigDecimal> calculateMonthCategoryRevenue(List<Transaction>transactions,int month,int year){
+        HashMap<String,BigDecimal> monthlyRevenue=new HashMap<>();
+        for(Transaction t:transactions){
+            if(t.getType()==TransactionType.REVENUE && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
+                BigDecimal current=monthlyRevenue.getOrDefault(
+                        t.getCategory(),BigDecimal.ZERO
+                );
+                BigDecimal updated=current.add(t.getAmount());
+                monthlyRevenue.put(t.getCategory(),updated);
+            }
+        }
+        return monthlyRevenue;
+    }
+
+    public BigDecimal calculateMonthlyNetProfit(List<Transaction>transactions,int month,int year){
+        BigDecimal monthlyRevenue=calculateMonthlyRevenue(transactions,month,year);
+        BigDecimal monthlyExpenses=calculateMonthlyExpenses(transactions,month,year);
+
+        return monthlyRevenue.subtract(monthlyExpenses);
+    }
 }
