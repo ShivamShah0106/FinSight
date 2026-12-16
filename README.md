@@ -16,6 +16,7 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Generate unique transaction IDs.
 - Validate transaction amounts.
 - Store transactions using Java's `ArrayList`.
+- Support individual and business account types.
 
 ### Individual Financial Analysis
 - Calculate total income.
@@ -27,14 +28,21 @@ The project is being developed incrementally, beginning with Core Java and gradu
 
 ### Business Financial Analysis
 - Calculate total business revenue.
-- Calculate total business expenses using the existing expense-analysis functionality.
-- Calculate net profit.
+- Calculate total other income.
+- Calculate total business expenses.
+- Calculate net profit or loss, including other income.
 - Perform category-wise revenue analysis.
-- Calculate monthly revenue.
-- Perform category-wise monthly revenue analysis.
-- Calculate monthly net profit.
+- Generate monthly business financial reports.
+- Display monthly revenue, other income, and expenses.
+- Perform category-wise monthly revenue, other income, and expense analysis.
+- Identify profitable, loss-making, and break-even periods.
 
-**Note:** Business analysis methods have been implemented in the service layer. Integration with the console menu and runtime testing are pending.
+### Console Application
+- Select an account type: Individual or Business.
+- Provide separate dashboards for individual and business users.
+- Support transaction creation and financial analysis through menu-driven interaction.
+- Validate menu selections and user inputs.
+- Display appropriate messages when no transactions are available.
 
 ## Technology Stack
 
@@ -43,6 +51,7 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Object-Oriented Programming
 - Java Collections Framework
 - ArrayList and HashMap
+- Java Streams and Lambda Expressions
 - BigDecimal for monetary calculations
 - LocalDate and Year for date-based analysis
 - IntelliJ IDEA
@@ -68,7 +77,8 @@ FinSight/
 │           ├── Main.java
 │           ├── model/
 │           │   ├── Transaction.java
-│           │   └── TransactionType.java
+│           │   ├── TransactionType.java
+│           │   └── UserType.java
 │           └── service/
 │               └── FinancialAnalyzer.java
 ├── README.md
@@ -77,18 +87,17 @@ FinSight/
 
 ## Architecture
 
-- **Model Layer:** Represents financial transactions and transaction types.
+- **Model Layer:** Represents financial transactions and account/transaction types.
 - **Service Layer:** Contains financial calculation and analysis logic.
-- **Main Application:** Handles console interaction and invokes the service layer.
+- **Main Application:** Handles console interaction, account selection, menu navigation, and invokes the service layer.
 
 ## Upcoming Work
 
-- Integrate individual and business account selection.
-- Introduce separate menus and transaction options based on account type.
 - Improve input validation and exception handling.
-- Add custom transaction categories.
-- Integrate PostgreSQL for persistent storage.
+- Introduce custom transaction categories.
 - Introduce Maven for dependency management.
+- Integrate PostgreSQL for persistent storage.
+- Implement database operations using JDBC.
 - Build backend APIs using Spring Boot.
 - Implement user registration and authentication.
 - Develop month-over-month financial comparisons.
@@ -104,6 +113,6 @@ FinSight/
 
 ## Project Status
 
-**Current milestone:** Individual Financial Analysis and Business Revenue/Profit Analysis.
+**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application.
 
 FinSight is an actively developing learning and portfolio project. The focus is on understanding the engineering behind each feature rather than rushing towards a finished application.
