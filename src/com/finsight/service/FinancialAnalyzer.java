@@ -135,7 +135,7 @@ public class FinancialAnalyzer {
         return totalRevenue;
     }
 
-    public Map<String,BigDecimal> calculateMonthCategoryRevenue(List<Transaction>transactions,int month,int year){
+    public Map<String,BigDecimal> calculateMonthlyCategoryRevenue(List<Transaction>transactions,int month,int year){
         HashMap<String,BigDecimal> monthlyRevenue=new HashMap<>();
         for(Transaction t:transactions){
             if(t.getType()==TransactionType.REVENUE && t.getTransactionDate().getMonthValue()==month && t.getTransactionDate().getYear()==year){
