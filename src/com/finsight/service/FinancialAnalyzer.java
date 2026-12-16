@@ -105,8 +105,10 @@ public class FinancialAnalyzer {
     public BigDecimal calculateNetProfit(List<Transaction>transactions){
         BigDecimal totalRevenue=calculateTotalRevenue(transactions);
         BigDecimal totalExpenses=calculateTotalExpenses(transactions);
+        BigDecimal totalOtherIncome=calculateTotalIncome(transactions);
+        BigDecimal total=totalRevenue.add(totalOtherIncome);
 
-        return totalRevenue.subtract(totalExpenses);
+        return total.subtract(totalExpenses);
     }
 
     public Map<String,BigDecimal> calculateCategoryRevenue(List<Transaction>transactions){
