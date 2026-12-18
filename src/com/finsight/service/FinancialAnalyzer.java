@@ -155,4 +155,15 @@ public class FinancialAnalyzer {
 
         return monthlyRevenue.subtract(monthlyExpenses);
     }
+
+    public Transaction findTransactionById(List<Transaction>transactions,long id){
+        Transaction target = null;
+        for(Transaction t:transactions){
+            if(t.getId()==id){
+                target=t;
+                break;
+            }
+        }
+        return target;
+    }
 }

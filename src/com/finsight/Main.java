@@ -54,7 +54,7 @@ public class Main {
         ArrayList<Transaction> trans = new ArrayList<>();
         FinancialAnalyzer analyzer = new FinancialAnalyzer();
         if(userType==UserType.INDIVIDUAL) {
-            while (choice != 6) {
+            while (choice != 7) {
                 System.out.println("\n========================================");
                 System.out.println("             FINSIGHT");
                 System.out.println("      INDIVIDUAL DASHBOARD");
@@ -64,9 +64,10 @@ public class Main {
                 System.out.println("3. View Total Income");
                 System.out.println("4. View Total Expenses");
                 System.out.println("5. View Monthly Report");
-                System.out.println("6. Exit");
+                System.out.println("6. View Transaction by ID");
+                System.out.println("7. Exit");
                 System.out.print("\nEnter your choice: ");
-                choice=getValidChoice(sc,1,6);
+                choice=getValidChoice(sc,1,7);
                 switch (choice) {
                     case 1:
                         int typeChoice;
@@ -240,8 +241,36 @@ public class Main {
                         }
                         System.out.println("========================================");
                         break;
-
                     case 6:
+                        System.out.println("\nYou selected: View Transaction by ID");
+                        System.out.print("Enter Transaction ID: ");
+
+                        while (!sc.hasNextLong()) {
+                            System.out.println("Invalid input! Please enter a valid transaction ID.");
+                            sc.nextLine();
+                            System.out.print("Enter Transaction ID: ");
+                        }
+
+                        long id = sc.nextLong();
+                        sc.nextLine();
+
+                        Transaction found = analyzer.findTransactionById(trans, id);
+
+                        if (found == null) {
+                            System.out.println("Transaction with ID " + id + " not found.");
+                        } else {
+                            System.out.println("\n========== TRANSACTION DETAILS ==========");
+                            System.out.println("Transaction ID: " + found.getId());
+                            System.out.println("Transaction Type: " + found.getType());
+                            System.out.println("Category: " + found.getCategory());
+                            System.out.println("Amount: ₹" + found.getAmount());
+                            System.out.println("Description: " + found.getDescription());
+                            System.out.println("Date: " + found.getTransactionDate());
+                            System.out.println("Location: " + found.getLocation());
+                            System.out.println("=========================================");
+                        }
+                        break;
+                    case 7:
                         System.out.println("Thank You!!");
                         break;
 
@@ -251,7 +280,7 @@ public class Main {
             }
         }
         else{
-            while(choice!=8) {
+            while(choice!=9) {
                 System.out.println("\n========================================");
                 System.out.println("             FINSIGHT");
                 System.out.println("       BUSINESS DASHBOARD");
@@ -263,9 +292,10 @@ public class Main {
                 System.out.println("5. View Total Expenses");
                 System.out.println("6. View Net Profit");
                 System.out.println("7. View Business Monthly Report");
-                System.out.println("8. Exit");
+                System.out.println("8. View Transaction by ID");
+                System.out.println("9. Exit");
                 System.out.print("\nEnter your choice: ");
-                choice=getValidChoice(sc,1,8);
+                choice=getValidChoice(sc,1,9);
                 switch(choice){
                     case 1: {
                         System.out.println("You selected: Add Transaction");
@@ -525,6 +555,35 @@ public class Main {
                         System.out.println("========================================");
                         break;
                     case 8:
+                        System.out.println("\nYou selected: View Transaction by ID");
+                        System.out.print("Enter Transaction ID: ");
+
+                        while (!sc.hasNextLong()) {
+                            System.out.println("Invalid input! Please enter a valid transaction ID.");
+                            sc.nextLine();
+                            System.out.print("Enter Transaction ID: ");
+                        }
+
+                        long id = sc.nextLong();
+                        sc.nextLine();
+
+                        Transaction found = analyzer.findTransactionById(trans, id);
+
+                        if (found == null) {
+                            System.out.println("Transaction with ID " + id + " not found.");
+                        } else {
+                            System.out.println("\n========== TRANSACTION DETAILS ==========");
+                            System.out.println("Transaction ID: " + found.getId());
+                            System.out.println("Transaction Type: " + found.getType());
+                            System.out.println("Category: " + found.getCategory());
+                            System.out.println("Amount: ₹" + found.getAmount());
+                            System.out.println("Description: " + found.getDescription());
+                            System.out.println("Date: " + found.getTransactionDate());
+                            System.out.println("Location: " + found.getLocation());
+                            System.out.println("=========================================");
+                        }
+                        break;
+                    case 9:
                         System.out.println("Thank You!!");
                         break;
                     default:
