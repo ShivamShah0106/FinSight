@@ -6,6 +6,7 @@ import com.finsight.model.TransactionType;
 import com.finsight.service.FinancialAnalyzer;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.time.Year;
 import java.util.Map;
@@ -54,7 +55,7 @@ public class Main {
         ArrayList<Transaction> trans = new ArrayList<>();
         FinancialAnalyzer analyzer = new FinancialAnalyzer();
         if(userType==UserType.INDIVIDUAL) {
-            while (choice != 7) {
+            while (choice != 8) {
                 System.out.println("\n========================================");
                 System.out.println("             FINSIGHT");
                 System.out.println("      INDIVIDUAL DASHBOARD");
@@ -65,9 +66,10 @@ public class Main {
                 System.out.println("4. View Total Expenses");
                 System.out.println("5. View Monthly Report");
                 System.out.println("6. View Transaction by ID");
-                System.out.println("7. Exit");
+                System.out.println("7. Update Transaction");
+                System.out.println("8. Exit");
                 System.out.print("\nEnter your choice: ");
-                choice=getValidChoice(sc,1,7);
+                choice=getValidChoice(sc,1,8);
                 switch (choice) {
                     case 1:
                         int typeChoice;
@@ -271,6 +273,162 @@ public class Main {
                         }
                         break;
                     case 7:
+                        System.out.println("\n========== UPDATE TRANSACTION ==========");
+                        System.out.print("Enter Transaction ID: ");
+                        while (!sc.hasNextLong()) {
+                            System.out.println("Invalid input! Please enter a valid transaction ID.");
+                            sc.nextLine();
+                            System.out.print("Enter Transaction ID: ");
+                        }
+
+                        long transactionId = sc.nextLong();
+                        sc.nextLine();
+
+                        Transaction target = analyzer.findTransactionById(trans, transactionId);
+
+                        if (target == null) {
+                            System.out.println("Transaction with ID " + transactionId + " not found.");
+                        } else {
+                            System.out.println("Transaction found!");
+                            System.out.println("Transaction ID: " + target.getId());
+                            System.out.println("\n========== CURRENT TRANSACTION ==========");
+                            System.out.println("Transaction Type: " + target.getType());
+                            System.out.println("Category: " + target.getCategory());
+                            System.out.println("Amount: ₹" + target.getAmount());
+                            System.out.println("Description: " + target.getDescription());
+                            System.out.println("Date: " + target.getTransactionDate());
+                            System.out.println("Location: " + target.getLocation());
+                            System.out.println("=========================================");
+                            System.out.println("\n");
+                            int ch;
+                            System.out.println("\n========== UPDATE OPTIONS ==========");
+                            System.out.println("1. Update Transaction Type");
+                            System.out.println("2. Update Category");
+                            System.out.println("3. Update Amount");
+                            System.out.println("4. Update Description");
+                            System.out.println("5. Update Date");
+                            System.out.println("6. Update Location");
+                            System.out.println("7. Cancel Update");
+                            System.out.print("Select your choice: ");
+                            ch=getValidChoice(sc,1,7);
+                            switch(ch){
+                                case 1:
+                                    int option;
+                                    System.out.println("You selected: Update Transaction Type");
+                                    System.out.println("Select Option:");
+                                    System.out.println("1. Income");
+                                    System.out.println("2. Expense");
+                                    option=getValidChoice(sc,1,2);
+                                    TransactionType t;
+                                    if(option==1){
+                                        t=TransactionType.INCOME;
+                                    }
+                                    else{
+                                        t=TransactionType.EXPENSE;
+                                    }
+                                    target.setType(t);
+                                    System.out.println("Transaction Type Updated Successfully");
+                                    System.out.println("Updated Transaction Type: " + target.getType());
+                                    break;
+                                case 2:
+                                    System.out.println("You selected: Update Category");
+                                    String cat;
+                                    do {
+                                        System.out.print("Enter new category: ");
+                                        cat = sc.nextLine().trim();
+
+                                        if (cat.isEmpty()) {
+                                            System.out.println("Category cannot be empty. Try again!");
+                                        }
+                                    } while (cat.isEmpty());
+                                    target.setCategory(cat);
+                                    System.out.println("Category Updated Successfully");
+                                    System.out.println("Updated Category: " + target.getCategory());
+                                    break;
+                                case 3:
+                                    BigDecimal newAmount;
+                                    System.out.println("You selected: Update Amount");
+                                    do {
+                                        System.out.print("Enter new amount: ");
+                                        while (!sc.hasNextBigDecimal()) {
+                                            System.out.println("Invalid Amount! Enter valid amount.");
+                                            sc.nextLine();
+                                            System.out.print("Enter new amount: ");
+                                        }
+                                        newAmount=sc.nextBigDecimal();
+                                        sc.nextLine();
+                                        if(newAmount.compareTo(BigDecimal.ZERO)<=0){
+                                            System.out.println("Amount must be greater than zero. Try again!");
+                                        }
+
+                                    }while(newAmount.compareTo(BigDecimal.ZERO)<=0);
+                                    target.setAmount(newAmount);
+                                    System.out.println("Amount Updated Successfully!");
+                                    System.out.println("Updated Amount: ₹" + target.getAmount());
+                                    break;
+                                case 4:
+                                    System.out.println("You selected: Update Description");
+                                    String newDes;
+                                    do {
+                                        System.out.print("Enter new description:");
+                                        newDes=sc.nextLine().trim();
+
+                                        if(newDes.isEmpty()){
+                                            System.out.println("Description cannot be Empty!! Try Again.");
+                                        }
+                                    }while(newDes.isEmpty());
+                                    target.setDescription(newDes);
+                                    System.out.println("Description Updated Successfully");
+                                    System.out.println("Updated Description: " + target.getDescription());
+                                    break;
+                                case 5:
+                                    System.out.println("You selected: Update Date");
+
+                                    LocalDate newDate = null;
+
+                                    do {
+                                        System.out.print("Enter new date (YYYY-MM-DD): ");
+                                        String dateInput = sc.nextLine().trim();
+
+                                        try {
+                                            newDate = LocalDate.parse(dateInput);
+                                        } catch (DateTimeParseException e) {
+                                            System.out.println("Invalid date! Please enter a valid date in YYYY-MM-DD format.");
+                                        }
+
+                                    } while (newDate == null);
+
+                                    target.setTransactionDate(newDate);
+
+                                    System.out.println("Date Updated Successfully!");
+                                    System.out.println("Updated Date: " + target.getTransactionDate());
+                                    break;
+                                case 6:
+                                    System.out.println("You selected: Update Location");
+                                    String newLocation;
+                                    do{
+                                        System.out.print("Enter new Location: ");
+                                        newLocation=sc.nextLine().trim();
+
+                                        if(newLocation.isEmpty()){
+                                            System.out.println("Location cannot be empty!! Try Again.");
+                                        }
+
+                                    }while(newLocation.isEmpty());
+                                    target.setLocation(newLocation);
+                                    System.out.println("Location Updated Successfully!");
+                                    System.out.println("Updated Location: " + target.getLocation());
+                                    break;
+                                case 7:
+                                    System.out.println("Update cancelled.");
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+
+                        break;
+                    case 8:
                         System.out.println("Thank You!!");
                         break;
 
