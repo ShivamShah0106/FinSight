@@ -14,6 +14,8 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Create income, revenue, and expense transactions.
 - Store transaction details, including category, amount, description, date, and location.
 - Generate unique transaction IDs.
+- Find and view individual transactions using their unique IDs.
+- Update existing transaction details, including transaction type, category, amount, description, date, and location.
 - Validate transaction amounts.
 - Store transactions using Java's `ArrayList`.
 - Support individual and business account types.
@@ -40,7 +42,7 @@ The project is being developed incrementally, beginning with Core Java and gradu
 ### Console Application
 - Select an account type: Individual or Business.
 - Provide separate dashboards for individual and business users.
-- Support transaction creation and financial analysis through menu-driven interaction.
+- Support transaction creation, searching, updating, and financial analysis through menu-driven interaction.
 - Validate menu selections and user inputs.
 - Display appropriate messages when no transactions are available.
 
@@ -89,7 +91,7 @@ FinSight/
 
 - **Model Layer:** Represents financial transactions and account/transaction types.
 - **Service Layer:** Contains financial calculation and analysis logic.
-- **Main Application:** Handles console interaction, account selection, menu navigation, and invokes the service layer.
+- **Main Application:** Handles console interaction, account selection, menu navigation, transaction operations, and invokes the service layer.
 
 ## Upcoming Work
 
