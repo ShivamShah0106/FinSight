@@ -11,6 +11,10 @@ import java.util.ArrayList;
 import java.time.Year;
 import java.util.Map;
 
+import java.sql.Connection;
+import java.sql.SQLException;
+import com.finsight.config.DatabaseConnection;
+
 public class Main {
     public static int getValidChoice(Scanner sc, int min, int max) {
         while (true) {
@@ -31,6 +35,12 @@ public class Main {
         }
     }
     public static void main(String[] args) {
+        System.out.println("Testing database connection...");
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            System.out.println("Connected to PostgreSQL successfully!");
+        } catch (SQLException e) {
+            System.out.println("Database connection failed: " + e.getMessage());
+        }
         Scanner sc=new Scanner(System.in);
         System.out.println("Welcome to FinSight");
         System.out.println("Your financial intelligence journey starts here");
@@ -38,7 +48,6 @@ public class Main {
         System.out.println("1. Individual");
         System.out.println("2. Business");
         System.out.print("Enter your choice: ");
-
         int accountChoice;
 
         accountChoice=getValidChoice(sc,1,2);
