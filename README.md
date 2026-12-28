@@ -42,6 +42,16 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Perform category-wise monthly revenue, other income, and expense analysis.
 - Identify profitable, loss-making, and break-even periods.
 
+### User Management – Initial Implementation
+
+- Created a `User` model to represent individual and business users.
+- Added user attributes, including user ID, name, email, password hash, phone number, and user type.
+- Implemented getters and setters with basic field validation.
+- Introduced the `UserRepository` interface to define user persistence operations.
+- Created the initial `JdbcUserRepository` structure for JDBC-based database operations.
+
+*Note: User registration, authentication, and actual database persistence are still under development.*
+
 ### Database Integration
 
 - Configure Maven for project and dependency management.
@@ -100,7 +110,11 @@ FinSight/
 │                   ├── model/
 │                   │   ├── Transaction.java
 │                   │   ├── TransactionType.java
+│                   │   ├── User.java
 │                   │   └── UserType.java
+│                   ├── repository/
+│                   │   ├── UserRepository.java
+│                   │   └── JdbcUserRepository.java
 │                   └── service/
 │                       └── FinancialAnalyzer.java
 ├── pom.xml
@@ -122,23 +136,29 @@ The application reads these values using Java's `System.getenv()` method rather 
 
 The PostgreSQL JDBC driver is managed through Maven.
 
-**Note:** The initial database setup and connection have been completed. Transaction persistence and database-backed application operations are still under development.
+The initial database setup, users table creation, and Java-to-PostgreSQL connection have been completed.
+
+**Note:** JDBC-based CRUD operations, user persistence, and transaction persistence are still under development.
 
 ## Architecture
 
-- **Model Layer:** Represents financial transactions and account/transaction types.
+- **Model Layer:** Represents application entities, including users and financial transactions.
+- **Repository Layer:** Defines database operations through repository interfaces and provides JDBC-based implementations.
 - **Service Layer:** Contains financial calculation and analysis logic.
 - **Configuration Layer:** Manages database connection configuration and JDBC connectivity.
-- **Main Application:** Handles console interaction, account selection, menu navigation, transaction operations, and invokes the service layer.
+- **Main Application:** Handles console interaction, account selection, menu navigation, and application flow.
 
 ## Upcoming Work
 
-- Implement database operations using JDBC.
-- Introduce a repository/DAO layer for database interactions.
-- Persist users and financial transactions in PostgreSQL.
+- Implement user persistence using JDBC.
+- Retrieve database-generated user IDs and associate them with Java user objects.
+- Implement user registration and authentication.
+- Introduce a complete repository/DAO layer for database interactions.
+- Persist financial transactions in PostgreSQL.
+- Connect authenticated users with their respective dashboards.
+- Associate transactions with their corresponding users.
 - Improve input validation and exception handling.
 - Introduce custom transaction categories.
-- Implement user registration and authentication.
 - Develop month-over-month financial comparisons.
 - Introduce budgeting and spending-limit features.
 - Explore unusual transaction detection and expense forecasting.
@@ -154,6 +174,6 @@ The PostgreSQL JDBC driver is managed through Maven.
 
 ## Project Status
 
-**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application, with Maven configuration and initial PostgreSQL JDBC connectivity established.
+**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application, with Maven configuration, initial PostgreSQL JDBC connectivity, and the foundational user management and repository structure established.
 
 FinSight is an actively developing learning and portfolio project. The focus is on understanding the engineering behind each feature rather than rushing towards a finished application.
