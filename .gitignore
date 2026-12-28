@@ -47,3 +47,4 @@ build/
 # IntelliJ IDEA project files
 .idea/
 *.iml
+src/main/java/com/finsight/test/
