@@ -42,15 +42,19 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Perform category-wise monthly revenue, other income, and expense analysis.
 - Identify profitable, loss-making, and break-even periods.
 
-### User Management – Initial Implementation
+### User Management
 
 - Created a `User` model to represent individual and business users.
 - Added user attributes, including user ID, name, email, password hash, phone number, and user type.
 - Implemented getters and setters with basic field validation.
 - Introduced the `UserRepository` interface to define user persistence operations.
-- Created the initial `JdbcUserRepository` structure for JDBC-based database operations.
+- Implemented `JdbcUserRepository` for JDBC-based user creation.
+- Inserted user records into PostgreSQL using `PreparedStatement`.
+- Retrieved database-generated user IDs using `getGeneratedKeys()`.
+- Assigned generated database IDs to Java `User` objects.
+- Successfully tested user creation and verified the inserted record in PostgreSQL.
 
-*Note: User registration, authentication, and actual database persistence are still under development.*
+**Note:** User retrieval, registration workflow, authentication, and the remaining CRUD operations are still under development.
 
 ### Database Integration
 
@@ -60,6 +64,7 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Design the initial users table with appropriate constraints.
 - Configure database credentials using environment variables.
 - Establish and verify a successful Java-to-PostgreSQL connection using JDBC.
+- Implement and test the initial user INSERT operation.
 
 ### Console Application
 
@@ -88,7 +93,7 @@ The project is being developed incrementally, beginning with Core Java and gradu
 
 ### Planned
 
-- JDBC-based database operations and persistent storage
+- Complete JDBC-based database operations and persistent storage
 - Spring Framework
 - Spring Boot
 - REST APIs
@@ -138,7 +143,9 @@ The PostgreSQL JDBC driver is managed through Maven.
 
 The initial database setup, users table creation, and Java-to-PostgreSQL connection have been completed.
 
-**Note:** JDBC-based CRUD operations, user persistence, and transaction persistence are still under development.
+User creation is now implemented using JDBC. The application can insert a user into PostgreSQL and retrieve the generated primary key.
+
+**Note:** User retrieval, update, deletion, complete authentication, and transaction persistence are still under development.
 
 ## Architecture
 
@@ -150,12 +157,12 @@ The initial database setup, users table creation, and Java-to-PostgreSQL connect
 
 ## Upcoming Work
 
-- Implement user persistence using JDBC.
-- Retrieve database-generated user IDs and associate them with Java user objects.
-- Implement user registration and authentication.
-- Introduce a complete repository/DAO layer for database interactions.
+- Implement user retrieval using JDBC and `ResultSet`.
+- Implement user update and deletion operations.
+- Develop the user registration and authentication workflow.
+- Introduce service-layer user management and dependency injection.
 - Persist financial transactions in PostgreSQL.
-- Connect authenticated users with their respective dashboards.
+- Connect users with their respective dashboards.
 - Associate transactions with their corresponding users.
 - Improve input validation and exception handling.
 - Introduce custom transaction categories.
@@ -174,6 +181,6 @@ The initial database setup, users table creation, and Java-to-PostgreSQL connect
 
 ## Project Status
 
-**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application, with Maven configuration, initial PostgreSQL JDBC connectivity, and the foundational user management and repository structure established.
+**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application, with Maven configuration, PostgreSQL integration, and the first successful JDBC user creation operation, including database-generated ID retrieval.
 
 FinSight is an actively developing learning and portfolio project. The focus is on understanding the engineering behind each feature rather than rushing towards a finished application.
