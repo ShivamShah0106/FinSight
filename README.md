@@ -48,13 +48,15 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Added user attributes, including user ID, name, email, password hash, phone number, and user type.
 - Implemented getters and setters with basic field validation.
 - Introduced the `UserRepository` interface to define user persistence operations.
-- Implemented `JdbcUserRepository` for JDBC-based user creation.
-- Inserted user records into PostgreSQL using `PreparedStatement`.
+- Implemented `JdbcUserRepository` for JDBC-based user persistence.
+- Implemented user creation using PostgreSQL `INSERT` queries and `PreparedStatement`.
 - Retrieved database-generated user IDs using `getGeneratedKeys()`.
 - Assigned generated database IDs to Java `User` objects.
-- Successfully tested user creation and verified the inserted record in PostgreSQL.
+- Implemented user retrieval using email through JDBC `SELECT` queries.
+- Used `ResultSet` to map database records into Java `User` objects.
+- Introduced `Optional<User>` to represent potentially unavailable user records.
 
-**Note:** User retrieval, registration workflow, authentication, and the remaining CRUD operations are still under development.
+**Note:** User update, deletion, registration workflow, and authentication are still under development.
 
 ### Database Integration
 
@@ -64,7 +66,7 @@ The project is being developed incrementally, beginning with Core Java and gradu
 - Design the initial users table with appropriate constraints.
 - Configure database credentials using environment variables.
 - Establish and verify a successful Java-to-PostgreSQL connection using JDBC.
-- Implement and test the initial user INSERT operation.
+- Implement user INSERT and SELECT operations.
 
 ### Console Application
 
@@ -143,9 +145,11 @@ The PostgreSQL JDBC driver is managed through Maven.
 
 The initial database setup, users table creation, and Java-to-PostgreSQL connection have been completed.
 
-User creation is now implemented using JDBC. The application can insert a user into PostgreSQL and retrieve the generated primary key.
+JDBC-based user creation and retrieval by email have been implemented in the repository layer.
 
-**Note:** User retrieval, update, deletion, complete authentication, and transaction persistence are still under development.
+The application can insert user records, retrieve generated primary keys, and retrieve existing user records by email.
+
+**Note:** User update, deletion, complete authentication, and transaction persistence are still under development.
 
 ## Architecture
 
@@ -157,8 +161,7 @@ User creation is now implemented using JDBC. The application can insert a user i
 
 ## Upcoming Work
 
-- Implement user retrieval using JDBC and `ResultSet`.
-- Implement user update and deletion operations.
+- Implement user update and deletion operations using JDBC.
 - Develop the user registration and authentication workflow.
 - Introduce service-layer user management and dependency injection.
 - Persist financial transactions in PostgreSQL.
@@ -181,6 +184,6 @@ User creation is now implemented using JDBC. The application can insert a user i
 
 ## Project Status
 
-**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application, with Maven configuration, PostgreSQL integration, and the first successful JDBC user creation operation, including database-generated ID retrieval.
+**Current milestone:** Individual and Business Financial Management and Analysis through a Java Console Application, with Maven configuration, PostgreSQL integration, and JDBC-based user creation and retrieval by email.
 
 FinSight is an actively developing learning and portfolio project. The focus is on understanding the engineering behind each feature rather than rushing towards a finished application.
